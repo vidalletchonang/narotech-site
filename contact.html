@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact et soumission – Narotech Pro Services</title>
+  <meta name="description" content="Électroménagers neufs et reconditionnés à Gatineau, Aylmer et Ottawa : vente, réparation, livraison et installation.">
+  <link rel="icon" href="https://files.cdn-files-a.com/uploads/12554054/800_6af8e96ce7c69.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- EN-TÊTE : identique sur toutes les pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://files.cdn-files-a.com/uploads/12554054/800_6af8e96ce7c69.png" alt="Logo Narotech Pro Services Inc">
+        <span>NAROTECH <small>PRO SERVICES INC</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+      <nav class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="tel:+18194840106">(819) 484-0106</a>
+        <a href="contact.html" class="btn btn-primary">Soumission gratuite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Contact &amp; estimation</p>
+        <h1>Faites-nous part de votre projet.</h1>
+        <p>Achat d'un appareil, panne à réparer ou installation à planifier : notre équipe vous répond sous un jour ouvrable avec une soumission précise.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split" style="align-items: start;">
+        <div>
+          <h2>Nous joindre</h2>
+          <ul class="contact-info">
+            <li><strong>Adresses</strong>162 rue Harold, Gatineau (Québec)<br>7-3301 McCarthy Road, Ottawa (Ontario)</li>
+            <li><strong>Téléphone</strong><a href="tel:+18194840106">(819) 484-0106</a></li>
+            <li><strong>Courriel</strong><a href="mailto:info@narotechproservices.com">info@narotechproservices.com</a></li>
+            <li><strong>WhatsApp</strong><a href="https://wa.me/message/XTQY4DM363RXE1" target="_blank" rel="noopener">Discuter sur WhatsApp</a></li>
+            <li><strong>Heures d'ouverture</strong>Lundi au samedi, de 8 h à 19 h</li>
+          </ul>
+        </div>
+
+        <form class="form" name="soumission" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="merci.html">
+          <input type="hidden" name="form-name" value="soumission">
+          <p class="hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
+          <label>Nom <input name="nom" required></label>
+          <label>Courriel <input type="email" name="courriel" required></label>
+          <label>Téléphone <input type="tel" name="telephone" required></label>
+          <label>Type de demande
+            <select name="type">
+              <option>Achat d'un appareil</option>
+              <option>Réparation</option>
+              <option>Livraison &amp; installation</option>
+              <option>Autre demande</option>
+            </select>
+          </label>
+          <label>Disponibilité pour appeler
+            <select name="disponibilite">
+              <option>Matin — 7 h à 12 h</option>
+              <option>Midi — 12 h à 13 h</option>
+              <option>Après-midi — 13 h à 17 h</option>
+              <option>Fin d'après-midi — 17 h à 18 h</option>
+            </select>
+          </label>
+          <label>Méthode de communication
+            <select name="methode">
+              <option>Appel téléphonique</option>
+              <option>SMS</option>
+              <option>Courriel</option>
+            </select>
+          </label>
+          <label>Langue préférée
+            <select name="langue">
+              <option>Français</option>
+              <option>Anglais</option>
+            </select>
+          </label>
+          <label>Code postal <input name="code_postal"></label>
+          <label class="full">Adresse <input name="adresse"></label>
+          <label class="full">Message <textarea name="message" rows="5" placeholder="Décrivez l'appareil, la marque, la panne ou votre projet"></textarea></label>
+          <button type="submit" class="btn btn-primary full">Transmettre la demande</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Narotech Pro Services Inc.</h3>
+          <p>Vente, réparation, livraison et installation d'électroménagers neufs et reconditionnés à Gatineau, Aylmer et Ottawa.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="boutique.html">Boutique</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Nous joindre</h3>
+          <ul>
+            <li>162 rue Harold, Gatineau (QC)</li>
+            <li>7-3301 McCarthy Road, Ottawa (ON)</li>
+            <li><a href="tel:+18194840106">(819) 484-0106</a></li>
+            <li><a href="mailto:info@narotechproservices.com">info@narotechproservices.com</a></li>
+            <li><a href="https://wa.me/message/XTQY4DM363RXE1" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Heures d'ouverture</h3>
+          <p>Lundi au samedi<br>8 h à 19 h</p>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> Narotech Pro Services Inc. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
