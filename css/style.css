@@ -1,59 +1,140 @@
 /* ===== 1. VARIABLES : les couleurs de Narotech, définies une seule fois ===== */
 :root {
   --navy: #1b3553;      /* bleu foncé des documents Narotech */
-  --blue: #1a7fd4;      /* bleu des boutons */
+  --blue: #0284c7;      /* bleu des boutons (repris de l'ancien site) */
   --green: #1e6b52;     /* vert de la soumission */
   --light: #f4f7fa;     /* fond clair des sections */
   --text: #1f2933;
-  --radius: 10px;
+  --muted: #5b6776;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(27, 53, 83, 0.08);
 }
 
-/* ===== 2. BASE : réglages valables pour toute la page ===== */
+/* ===== 2. BASE ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--text);
-  line-height: 1.6;
-}
-
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.6; }
+img { max-width: 100%; display: block; }
 a { color: var(--blue); text-decoration: none; }
-
-/* Centre le contenu et limite sa largeur sur grand écran */
-.container { width: min(1100px, 92%); margin: 0 auto; }
+h1, h2, h3 { line-height: 1.2; color: var(--navy); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+.container { width: min(1140px, 92%); margin: 0 auto; }
+.section { padding: 72px 0; }
+.section-light { background: var(--light); }
+.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+.lead { color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+.center { text-align: center; }
+.center .lead { margin-left: auto; margin-right: auto; }
 
 /* ===== 3. EN-TÊTE ===== */
-.site-header { background: var(--navy); padding: 12px 0; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.2rem; }
-.logo small { display: block; font-weight: 400; font-size: 0.75rem; opacity: 0.8; }
-.menu { display: flex; gap: 18px; flex-wrap: wrap; }
-.menu a { color: #fff; }
-.menu a:hover { text-decoration: underline; }
-.cart-link { background: var(--blue); padding: 4px 12px; border-radius: 20px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid #e5eaf0; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); font-size: 1.15rem; }
+.logo img { width: 44px; height: auto; }
+.logo small { display: block; font-weight: 500; font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
+.menu { display: flex; align-items: center; gap: 22px; }
+.menu a { color: var(--text); font-weight: 500; }
+.menu a:hover, .menu a.active { color: var(--blue); }
+.menu .btn { color: #fff; }
+.menu-toggle { display: none; background: none; border: 0; font-size: 1.8rem; cursor: pointer; color: var(--navy); }
 
-/* ===== 4. BANNIÈRE (hero) ===== */
-.hero { background: linear-gradient(135deg, var(--navy), #24507d); color: #fff; padding: 80px 0; text-align: center; }
-.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; opacity: 0.85; }
-.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin: 12px 0; }
-.hero-buttons { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+/* Menu sur téléphone : caché, puis affiché quand on clique sur ☰ */
+@media (max-width: 860px) {
+  .menu-toggle { display: block; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #fff; padding: 20px; box-shadow: var(--shadow); }
+  .menu.open { display: flex; }
+}
 
-/* ===== 5. BOUTONS ===== */
-.btn { display: inline-block; padding: 12px 24px; border-radius: 30px; font-weight: 600; }
+/* ===== 4. BOUTONS ===== */
+.btn { display: inline-block; padding: 12px 24px; border-radius: 30px; font-weight: 600; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
 .btn-primary { background: var(--blue); color: #fff; }
-.btn-outline { border: 2px solid #fff; color: #fff; }
+.btn-outline { border-color: currentColor; color: var(--navy); background: transparent; }
+.btn-white { border-color: #fff; color: #fff; }
 .btn:hover { opacity: 0.9; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
-/* ===== 6. CARTES DES SERVICES ===== */
-.services { padding: 60px 0; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-.card { background: var(--light); padding: 24px; border-radius: var(--radius); }
-.card h2 { color: var(--navy); font-size: 1.25rem; margin-bottom: 8px; }
+/* ===== 5. BANNIÈRE (hero) avec photo du magasin ===== */
+.hero { position: relative; color: #fff; padding: 120px 0 100px; background: var(--navy) center / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(27,53,83,0.92), rgba(27,53,83,0.55)); }
+.hero .container { position: relative; }
+.hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.2rem); max-width: 760px; margin: 12px 0; }
+.hero p { max-width: 620px; opacity: 0.92; }
+.hero .eyebrow { color: #7dd3fc; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.badges span::before { content: "✓ "; color: #7dd3fc; }
 
-/* ===== 7. GARANTIES ===== */
-.guarantee { background: var(--green); color: #fff; padding: 40px 0; }
-.guarantee ul { list-style: none; margin-top: 10px; }
+/* Petite bannière pour les pages intérieures */
+.page-hero { background: linear-gradient(135deg, var(--navy), #24507d); color: #fff; padding: 72px 0; }
+.page-hero h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 800px; margin: 8px 0 12px; }
+.page-hero p { max-width: 700px; opacity: 0.92; }
+.page-hero .eyebrow { color: #7dd3fc; }
 
-/* ===== 8. PIED DE PAGE ===== */
-.site-footer { background: var(--navy); color: #fff; padding: 24px 0; text-align: center; font-size: 0.9rem; }
-.site-footer a { color: #fff; text-decoration: underline; }
+/* ===== 6. GRILLES ET CARTES ===== */
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-body ul { padding-left: 18px; color: var(--muted); }
+.tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green); }
+.feature { background: #fff; padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.feature h3 { margin-bottom: 6px; font-size: 1.1rem; }
+.feature p { color: var(--muted); }
+
+/* Bloc texte + image côte à côte */
+.split { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr 1fr; }
+.split img { border-radius: var(--radius); box-shadow: var(--shadow); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* Étapes numérotées */
+.steps { counter-reset: step; }
+.step { position: relative; padding-top: 48px; }
+.step::before { counter-increment: step; content: "0" counter(step); position: absolute; top: 0; font-size: 2rem; font-weight: 800; color: var(--blue); }
+
+/* Bandeau des marques */
+.brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 32px; font-weight: 800; letter-spacing: 2px; color: #94a3b8; }
+
+/* ===== 7. BOUTIQUE ===== */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.filters select, .filters input { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; }
+.product .card-body h3 { font-size: 1.05rem; }
+.price { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+.old-price { font-size: 0.85rem; color: var(--green); }
+.badge { position: absolute; top: 12px; left: 12px; background: var(--blue); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+.product { position: relative; }
+
+/* Fenêtre de la fiche produit */
+dialog { border: 0; border-radius: var(--radius); max-width: 760px; width: 94%; padding: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
+.modal-body { padding: 28px; }
+.modal-main { width: 100%; max-height: 380px; object-fit: contain; background: var(--light); }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 28px 0; }
+.thumbs img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+.thumbs img:hover { border-color: var(--blue); }
+.close { position: absolute; top: 10px; right: 14px; background: #fff; border: 0; border-radius: 50%; width: 36px; height: 36px; font-size: 1.3rem; cursor: pointer; }
+
+/* ===== 8. FAQ ===== */
+details { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; box-shadow: var(--shadow); }
+summary { font-weight: 600; cursor: pointer; color: var(--navy); }
+details p { margin-top: 10px; color: var(--muted); }
+
+/* ===== 9. FORMULAIRE DE CONTACT ===== */
+.form { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; background: #fff; padding: 28px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+.form .full { grid-column: 1 / -1; }
+.form input, .form select, .form textarea { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; font-weight: 400; }
+.hidden { display: none; }
+@media (max-width: 700px) { .form { grid-template-columns: 1fr; } }
+.contact-info { list-style: none; display: grid; gap: 14px; }
+.contact-info strong { display: block; color: var(--navy); }
+
+/* ===== 10. BANDEAU D'APPEL ET PIED DE PAGE ===== */
+.cta { background: var(--green); color: #fff; padding: 56px 0; text-align: center; }
+.cta h2 { color: #fff; }
+.cta .buttons { justify-content: center; }
+.site-footer { background: var(--navy); color: #cbd5e1; padding: 48px 0 24px; font-size: 0.92rem; }
+.footer-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 28px; }
+.site-footer h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+.site-footer a { color: #cbd5e1; }
+.site-footer a:hover { color: #fff; }
+.site-footer ul { list-style: none; display: grid; gap: 6px; }
+.copyright { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 18px; text-align: center; }
