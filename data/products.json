@@ -1,0 +1,55 @@
+[
+  {
+    "id": "refrigerateur-cafe-blanc-mat",
+    "nom": "Réfrigérateur Café — blanc mat, poignées bronze",
+    "categorie": "Réfrigérateur",
+    "etat": "Neuf boîte ouverte",
+    "prix": 1999,
+    "prixMarche": 6500,
+    "badge": "Occasion en or",
+    "image": "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d2961ea7.jpg",
+    "galerie": [
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d2755b6f.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d282606f.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d288e3e7.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d28f0e6d.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a4d26ca22c.jpg"
+    ],
+    "description": "Réfrigérateur à portes françaises GE Café — fini blanc mat avec poignées bronze, 22,2 pi³ de capacité. Son design à profondeur de comptoir s'intègre parfaitement à votre cuisine.",
+    "points": [
+      "Distributeur d'eau et de glaçons",
+      "Distributeur d'eau chaude réglable",
+      "Appareil certifié, inspecté, nettoyé et testé par notre équipe",
+      "Livraison et installation à Gatineau et Ottawa, avec reprise de l'ancien appareil"
+    ]
+  },
+  {
+    "id": "congelateur-coffre-frigidaire-2-1",
+    "nom": "Congélateur coffre FRIGIDAIRE — 2,1 pi³ (67 L), blanc",
+    "categorie": "Congélateur",
+    "etat": "Neuf",
+    "prix": 135,
+    "prixMarche": 239,
+    "badge": "Nouveau",
+    "image": "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ab3fdf3.jpg",
+    "galerie": [
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ab95f61.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46abe6287.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ac52bd1.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46acb9836.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ad1a7b9.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ad771cf.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ae02537.jpg",
+      "https://files.cdn-files-a.com/uploads/12554054/800_6b0a46ae54772.jpg"
+    ],
+    "description": "Congélateur coffre FRIGIDAIRE de 2,1 pi³ (67 litres), fini blanc. Couvercle à charnières qui reste ouvert, joint hermétique robuste, intérieur en aluminium et thermostat réglable pour un froid constant.",
+    "points": [
+      "Refroidissement rapide pour congeler vos aliments en toute sécurité",
+      "Voyants LED d'alimentation et de fonctionnement",
+      "Évacuation de dégivrage pour un entretien simple",
+      "Panier intérieur pour garder les petits articles organisés",
+      "Prêt pour le garage : fonctionne dans des températures ambiantes extrêmes",
+      "Dimensions (L × P × H) : 20,9 × 18,3 × 24,6 po — 120 V / 60 Hz"
+    ]
+  }
+]
