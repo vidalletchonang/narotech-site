@@ -22,8 +22,8 @@ function carte(p) {
         <span class="price">${prixCAD(p.prix)}</span>
         ${economie}
         <div class="buttons" style="margin-top:auto">
-          <button class="btn btn-primary" data-id="${p.id}">Voir la fiche</button>
-          <a class="btn btn-outline" href="tel:+18194840106">Appeler pour réserver</a>
+          <button class="btn btn-primary" data-add="${p.id}">Ajouter au panier</button>
+          <button class="btn btn-outline" data-id="${p.id}">Voir la fiche</button>
         </div>
       </div>
     </article>`;
@@ -65,8 +65,8 @@ function ouvrirFiche(id) {
       <p>${p.description}</p>
       <ul style="margin:12px 0 0 18px">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="buttons">
-        <a class="btn btn-primary" href="tel:+18194840106">Appeler pour réserver</a>
-        <a class="btn btn-outline" href="contact.html">Demander une soumission</a>
+        <button class="btn btn-primary" data-add="${p.id}">Ajouter au panier</button>
+        <a class="btn btn-outline" href="tel:+18194840106">Appeler pour réserver</a>
       </div>
     </div>`;
   // Cliquer sur une miniature change la grande image.
@@ -86,10 +86,16 @@ fetch('data/products.json')
   })
   .catch(() => liste.innerHTML = '<p>Impossible de charger les appareils. Appelez-nous au (819) 484-0106.</p>');
 
-// Un seul écouteur pour tous les boutons "Voir la fiche" (délégation d'événement).
-liste.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-id]');
-  if (btn) ouvrirFiche(btn.dataset.id);
+// Un seul écouteur pour tous les boutons de la page (délégation d'événement) :
+// "Voir la fiche" (data-id) et "Ajouter au panier" (data-add), y compris dans la fiche.
+document.addEventListener('click', e => {
+  const fiche = e.target.closest('button[data-id]');
+  if (fiche) ouvrirFiche(fiche.dataset.id);
+  const ajout = e.target.closest('button[data-add]');
+  if (ajout) {
+    Panier.ajouter(ajout.dataset.add);   // Panier vient de js/cart.js
+    notifier('Ajouté au panier ✓');
+  }
 });
 
 // Filtres et fermeture de la fiche.
