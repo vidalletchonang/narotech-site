@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier – Narotech Pro Services</title>
+  <meta name="description" content="Électroménagers neufs et reconditionnés à Gatineau, Aylmer et Ottawa : vente, réparation, livraison et installation.">
+  <link rel="icon" href="https://files.cdn-files-a.com/uploads/12554054/800_6af8e96ce7c69.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- EN-TÊTE : identique sur toutes les pages -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://files.cdn-files-a.com/uploads/12554054/800_6af8e96ce7c69.png" alt="Logo Narotech Pro Services Inc">
+        <span>NAROTECH <small>PRO SERVICES INC</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+      <nav class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="boutique.html">Boutique</a>
+        <a href="services.html">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html" class="cart-link">Panier (<span id="cart-count">0</span>)</a>
+        <a href="contact.html" class="btn btn-primary">Soumission gratuite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Commande</p>
+        <h1>Votre panier</h1>
+        <p>Vérifiez vos appareils, puis payez en ligne de façon sécurisée. Livraison et installation à Gatineau, Aylmer et Ottawa.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cart-layout">
+        <!-- La liste est remplie par js/panier.js -->
+        <div id="cart-items"><p>Chargement…</p></div>
+
+        <aside class="summary" id="cart-summary" hidden>
+          <h2>Récapitulatif</h2>
+          <div class="row"><span>Sous-total</span><strong id="subtotal">0 $</strong></div>
+          <div class="row"><span>Livraison et installation</span><span>calculée au paiement</span></div>
+          <div class="row"><span>Taxes</span><span>calculées au paiement</span></div>
+          <button id="checkout" class="btn btn-primary">Payer en ligne</button>
+          <p id="checkout-error" class="error"></p>
+          <p class="note">Paiement sécurisé par Stripe. Une question ? Appelez-nous au (819) 484-0106.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Narotech Pro Services Inc.</h3>
+          <p>Vente, réparation, livraison et installation d'électroménagers neufs et reconditionnés à Gatineau, Aylmer et Ottawa.</p>
+        </div>
+        <div>
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="boutique.html">Boutique</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Nous joindre</h3>
+          <ul>
+            <li>162 rue Harold, Gatineau (QC)</li>
+            <li>7-3301 McCarthy Road, Ottawa (ON)</li>
+            <li><a href="tel:+18194840106">(819) 484-0106</a></li>
+            <li><a href="mailto:info@narotechproservices.com">info@narotechproservices.com</a></li>
+            <li><a href="https://wa.me/message/XTQY4DM363RXE1" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Heures d'ouverture</h3>
+          <p>Lundi au samedi<br>8 h à 19 h</p>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> Narotech Pro Services Inc. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/panier.js"></script>
+</body>
+</html>
