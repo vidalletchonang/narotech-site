@@ -21,7 +21,8 @@
       "Distributeur d'eau chaude réglable",
       "Appareil certifié, inspecté, nettoyé et testé par notre équipe",
       "Livraison et installation à Gatineau et Ottawa, avec reprise de l'ancien appareil"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": "congelateur-coffre-frigidaire-2-1",
@@ -50,6 +51,7 @@
       "Panier intérieur pour garder les petits articles organisés",
       "Prêt pour le garage : fonctionne dans des températures ambiantes extrêmes",
       "Dimensions (L × P × H) : 20,9 × 18,3 × 24,6 po — 120 V / 60 Hz"
-    ]
+    ],
+    "stock": 1
   }
 ]
