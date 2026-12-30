@@ -28,7 +28,8 @@ export default async (req) => {
   for (const [id, qte] of Object.entries(panier || {})) {
     const p = catalogue.find(x => x.id === id);
     const quantite = Math.floor(Number(qte));
-    if (!p || quantite < 1 || quantite > 10) continue;
+    const max = Math.min(10, p?.stock ?? 10); // jamais plus que le stock disponible
+    if (!p || quantite < 1 || quantite > max) continue;
     params.append(`line_items[${i}][quantity]`, quantite);
     params.append(`line_items[${i}][price_data][currency]`, 'cad');
     params.append(`line_items[${i}][price_data][unit_amount]`, Math.round(p.prix * 100)); // en cents
