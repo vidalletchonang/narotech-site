@@ -11,18 +11,23 @@ function prixCAD(n) {
 
 // Crée le HTML d'une carte produit.
 function carte(p) {
-  const economie = p.prixMarche ? `<span class="old-price">Prix du marché ${prixCAD(p.prixMarche)} — vous économisez ${prixCAD(p.prixMarche - p.prix)}</span>` : '';
+  const pourcent = p.prixMarche ? Math.round((1 - p.prix / p.prixMarche) * 100) : 0;
+  const economie = p.prixMarche ? `<span class="old-price"><s>${prixCAD(p.prixMarche)}</s> — Épargnez ${pourcent} %</span>` : '';
+  const epuise = p.stock !== undefined && p.stock < 1;
+  const stock = epuise ? '<span class="stock out">Épuisé</span>'
+                       : `<span class="stock">${p.stock ?? 1} en stock</span>`;
   return `
     <article class="card product">
       ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
       <img src="${p.image}" alt="${p.nom}" loading="lazy">
       <div class="card-body">
-        <span class="tag">${p.etat}</span>
+        <span class="tag">${p.etat} · ${p.categorie}</span>
         <h3>${p.nom}</h3>
         <span class="price">${prixCAD(p.prix)}</span>
         ${economie}
+        ${stock}
         <div class="buttons" style="margin-top:auto">
-          <button class="btn btn-primary" data-add="${p.id}">Ajouter au panier</button>
+          <button class="btn btn-primary" data-add="${p.id}" ${epuise ? 'disabled' : ''}>Ajouter au panier</button>
           <button class="btn btn-outline" data-id="${p.id}">Voir la fiche</button>
         </div>
       </div>
@@ -41,11 +46,20 @@ function afficher(liste_a_afficher) {
 function filtrer() {
   const texte = (document.getElementById('search')?.value || '').toLowerCase();
   const etat = document.getElementById('filter-etat')?.value || '';
+  const cat = document.getElementById('filter-cat')?.value || '';
   const [min, max] = (document.getElementById('filter-prix')?.value || '0-999999').split('-').map(Number);
   afficher(produits.filter(p =>
     p.nom.toLowerCase().includes(texte) &&
     (!etat || p.etat === etat) &&
+    (!cat || p.categorie === cat) &&
     p.prix >= min && p.prix <= max));
+}
+
+// Remplit la liste des catégories à partir des appareils (Réfrigérateur, Congélateur, ...).
+function remplirCategories() {
+  const select = document.getElementById('filter-cat');
+  if (!select) return;
+  [...new Set(produits.map(p => p.categorie))].sort().forEach(c => select.add(new Option(c, c)));
 }
 
 // Ouvre la fiche détaillée dans la fenêtre <dialog>.
@@ -65,7 +79,7 @@ function ouvrirFiche(id) {
       <p>${p.description}</p>
       <ul style="margin:12px 0 0 18px">${p.points.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="buttons">
-        <button class="btn btn-primary" data-add="${p.id}">Ajouter au panier</button>
+        <button class="btn btn-primary" data-add="${p.id}" ${p.stock < 1 ? 'disabled' : ''}>Ajouter au panier</button>
         <a class="btn btn-outline" href="tel:+18194840106">Appeler pour réserver</a>
       </div>
     </div>`;
@@ -80,6 +94,7 @@ fetch('data/products.json')
   .then(reponse => reponse.json())
   .then(data => {
     produits = data;
+    remplirCategories();
     filtrer();
     // Si l'adresse contient #id-du-produit, on ouvre directement sa fiche.
     if (location.hash) ouvrirFiche(location.hash.slice(1));
@@ -99,7 +114,7 @@ document.addEventListener('click', e => {
 });
 
 // Filtres et fermeture de la fiche.
-['search', 'filter-etat', 'filter-prix'].forEach(id =>
+['search', 'filter-etat', 'filter-cat', 'filter-prix'].forEach(id =>
   document.getElementById(id)?.addEventListener('input', filtrer));
 document.querySelector('#product-modal .close')?.addEventListener('click', () =>
   document.getElementById('product-modal').close());

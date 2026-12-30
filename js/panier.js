@@ -47,7 +47,11 @@ zone.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const panier = Panier.lire();
-  if (b.dataset.plus) Panier.changer(b.dataset.plus, (panier[b.dataset.plus] || 0) + 1);
+  if (b.dataset.plus) {
+    const p = catalogue.find(x => x.id === b.dataset.plus);
+    const max = p?.stock ?? 10; // on ne dépasse pas le stock disponible
+    Panier.changer(b.dataset.plus, Math.min((panier[b.dataset.plus] || 0) + 1, max));
+  }
   if (b.dataset.moins) Panier.changer(b.dataset.moins, (panier[b.dataset.moins] || 0) - 1);
   if (b.dataset.suppr) Panier.changer(b.dataset.suppr, 0);
   afficherPanier();
