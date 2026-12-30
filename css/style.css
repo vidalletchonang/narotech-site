@@ -33,13 +33,13 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
 .logo img { width: 44px; height: auto; }
 .logo small { display: block; font-weight: 500; font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
 .menu { display: flex; align-items: center; gap: 22px; }
-.menu a { color: var(--text); font-weight: 500; }
+.menu a { color: var(--text); font-weight: 500; white-space: nowrap; }
 .menu a:hover, .menu a.active { color: var(--blue); }
 .menu .btn { color: #fff; }
 .menu-toggle { display: none; background: none; border: 0; font-size: 1.8rem; cursor: pointer; color: var(--navy); }
 
 /* Menu sur téléphone : caché, puis affiché quand on clique sur ☰ */
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .menu-toggle { display: block; }
   .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #fff; padding: 20px; box-shadow: var(--shadow); }
   .menu.open { display: flex; }
